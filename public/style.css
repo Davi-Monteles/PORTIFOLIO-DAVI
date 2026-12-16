@@ -202,3 +202,38 @@ html{background:#fff}
  .deskline{font-variant-numeric:tabular-nums}
 }
 @media(max-width:359px){.caption .actions{gap:12px}.listenLink{gap:6px}.listenLink svg{width:25px;height:25px}}
+
+/* Featured case studies */
+#work .case .stage.fitness{background:repeating-linear-gradient(119deg,transparent 0 34px,#ffffff45 35px 36px),#ddedac}
+.pf,.receipt{width:100%;max-width:450px;padding:clamp(20px,3vw,32px);border-radius:16px;box-shadow:0 22px 30px -18px #0004}
+.pf{background:#1b221e;color:white}
+.pf .row:first-child b{font-size:1.55rem;font-style:italic;letter-spacing:-.065em;color:#d2ff75}
+.pf small{color:#d1d8d1}.pf .choices,.receipt .choices{margin:21px 0 26px}
+.pf .choices button,footer .choices button{border-color:#727974}
+.pf .choices [aria-pressed=true],footer .choices [aria-pressed=true]{background:white;color:#171717;border-color:white!important}
+.pf h4,.receipt h4{font-size:clamp(24px,2vw,32px);font-weight:bold;letter-spacing:-.04em;line-height:1.12;margin:6px 0 23px}
+.pf strong{font-variant-numeric:tabular-nums}
+.segments{display:flex;gap:5px;margin:11px 0}
+.segments i{height:6px;border-radius:5px;flex:1;background:#475148;transition:background .25s}
+.segments .done,.pf .btn{background:#d2ff75;color:#152211}
+.pf .btn{width:100%;min-height:46px}
+.fitLine{font-size:.93rem;color:#cdd4cd;margin-bottom:22px}
+#work .case .stage.proof{background:#18574a}
+.receipt{background:#fffdf5;border-radius:3px;color:#21362c}
+.receipt .row{gap:10px;font-size:15px}.receipt .row>b{font:italic 23px Display,Georgia;letter-spacing:-.06em}.receipt small{font-size:12px}
+.receipt h4{font-size:1.35rem}
+#record .row{border-top:1px dashed #bbc0b6;padding:10px 0}
+#record strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+#record small{display:block;margin-top:15px;color:#4c574f;line-height:1.45}
+.contactGrid{display:grid;grid-template-columns:45% 48%;gap:7%}
+.contactGrid h2{font-size:clamp(62px,6vw,91px)}
+.contactLine{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.contactLine button{color:#cacaca;font-size:14px}
+#brief label{display:block;font-weight:bold;margin:25px 0 9px}
+#need{background:#272727;border:1px solid #878787;border-radius:10px;color:white;padding:16px;width:100%;font:inherit;resize:vertical;line-height:1.5}
+#need::placeholder{color:#c3c3c3}
+#brief .actions{margin:14px 0;gap:13px 20px}
+#note{color:#ccc;line-height:1.5}
+@media(max-width:800px){.contactGrid{display:block}#brief{margin-top:32px}.contactGrid h2{font-size:clamp(45px,11vw,69px)}}
+@media(max-width:480px){.pf .row,.receipt .row{gap:6px;flex-wrap:wrap}.pf .choices button,.receipt .choices button{font-size:14px;padding:9px 11px}.receipt .row{font-size:14px}.receipt .row>b{font-size:21px}.receipt h4{font-size:1.18rem}.contactLine{gap:12px}.contactLine a{font-size:15px}#work .case .stage.fitness,#work .case .stage.proof{padding:5%}.pf,.receipt{padding:17px}.pf .choices,.receipt .choices{margin:14px 0 21px}#brief .actions>*{font-size:.93rem}}
+@media(max-width:360px){#record .row{display:grid;grid-template-columns:1fr auto;align-items:start;column-gap:9px}#record .row span{line-height:1.25}.pf .row:first-child,.receipt>.row:first-child{display:grid;gap:3px}}
