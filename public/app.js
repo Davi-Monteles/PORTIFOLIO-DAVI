@@ -9,20 +9,20 @@ const contact=t('Vamos conversar','Let’s talk'),work=t('Projetos','Work'),serv
 const role=ai?t('Desenvolvedor de automações com IA','AI automation developer'):web?t('Desenvolvedor web','Web developer'):t('Desenvolvedor web e de IA','Web & AI developer')
 document.title='Davi Monteles — '+role
 document.documentElement.lang=t('pt-BR','en')
-const lead=ai?t('Conecto WhatsApp, APIs e bancos de dados para sua equipe cuidar das conversas que precisam de uma pessoa.','I connect WhatsApp, APIs and databases so your team can focus on conversations that need a person.'):web?t('Crio sites, lojas e painéis para empresas e agências. Também cuido das melhorias depois do lançamento.','I build websites, storefronts and dashboards for businesses and agencies, with ongoing support after launch.'):t('Crio sites, sistemas e agentes de WhatsApp para empresas que querem atender melhor e reduzir o trabalho manual.','I build websites, web apps and WhatsApp agents that help teams respond faster and cut down on manual work.')
+const lead=ai?t('Crio agentes para atender no WhatsApp, qualificar pedidos e chamar sua equipe quando a conversa vira negociação.','I build WhatsApp agents that answer questions, qualify leads and bring your team in when it’s time to negotiate.'):web?t('Crio sites, lojas e painéis para empresas e agências. Também cuido das melhorias depois do lançamento.','I build websites, storefronts and dashboards for businesses and agencies, with ongoing support after launch.'):t('Desenvolvo sites, sistemas e agentes de WhatsApp para quem quer vender e atender melhor.','I build websites, software and WhatsApp agents for teams that sell and support customers online.')
 const mailIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M3 6l9 7 9-7"/></svg>'
 function feature(name,tag,desc,visual,cta=''){return `<article class="case">${visual}<div><div class="tag">${tag}</div><h3>${name}</h3><p>${desc}</p>${cta?'<div class="actions">'+cta+'</div>':''}</div></article>`}
 function small(name,tag,desc,cta){return `<article><div class="tag">${tag}</div><h3>${name}</h3><p>${desc}</p><div class="actions">${cta}</div></article>`}
-const prime=feature('PrimeToolPro',t('Conceito de redesign · HTML, CSS e JavaScript','Redesign concept · HTML, CSS & JavaScript'),t('Como encontrar a ferramenta certa? Criei uma busca com filtros e favoritos. No gerador de QR Code, dá para trocar a cor e baixar o PNG direto no navegador.','How do you find the right tool in a crowded directory? I built a searchable catalog with filters and favorites. Try the QR generator, change the color and download a PNG in your browser.'),`<div class="stage"><div class="frame"><iframe tabindex="-1" loading="lazy" title="PrimeToolPro" inert src="/prime.html"></iframe></div></div>`,link('/prime.html',t('Testar o protótipo','Try the prototype'),'btn'))
+const prime=feature('PrimeToolPro',t('Redesign conceitual · HTML, CSS e JavaScript','Redesign concept · HTML, CSS & JavaScript'),t('Como encontrar a ferramenta certa? Criei uma busca com filtros e favoritos. No gerador de QR Code, dá para trocar a cor e baixar o PNG direto no navegador.','How do you find the right tool in a crowded directory? I built a searchable catalog with filters and favorites. Try the QR generator, change the color and download a PNG in your browser.'),`<div class="stage"><div class="frame"><iframe tabindex="-1" loading="lazy" title="PrimeToolPro" inert src="/prime.html"></iframe></div></div>`,link('/prime.html',t('Testar o protótipo','Try the prototype'),'btn'))
 const choices=(id,labels)=>`<div class="choices" id="${id}">${labels.map((v,i)=>`<button aria-pressed="${i===0}">${v}</button>`).join('')}</div>`
-const agent=feature(t('Agente de vendas no WhatsApp','WhatsApp sales agent'),t('Em produção na minha operação · Node.js, TypeScript e Claude','In production in my business · Node.js, TypeScript & Claude'),t('Meu agente responde dúvidas de clientes e me encaminha negociações de preço e prazo. Se uma entrega fica incerta, ele bloqueia outra tentativa para evitar mensagens repetidas. Escolha um assunto para simular o fluxo.','My agent handles routine questions and passes price or deadline decisions to me. If delivery is uncertain, it stops retries to prevent duplicate messages. Choose a topic to simulate the handoff.'),`<div class="stage chat"><div class="app"><b>${t('Conversa simulada','Simulated conversation')}</b><small>${t('Exemplo local com dados fictícios','Local example with fictional data')}</small>${choices('questions',t(['Serviços','Preço','Prazo'],['Services','Price','Deadline']))}<div aria-live="polite" id="answer"></div></div></div>`)
+const agent=feature(t('Vendas no WhatsApp','WhatsApp sales agent'),t('Em produção na minha operação · Node.js, TypeScript e APIs de IA','In production in my business · Node.js, TypeScript & AI APIs'),t('Meu agente responde dúvidas de clientes e me encaminha negociações de preço e prazo. Se uma entrega fica incerta, ele bloqueia outra tentativa para evitar mensagens repetidas. Escolha um assunto para simular o fluxo.','My agent handles routine questions and passes price or deadline decisions to me. If delivery is uncertain, it stops retries to prevent duplicate messages. Choose a topic to simulate the handoff.'),`<div class="stage chat"><div class="app"><b>${t('Conversa simulada','Simulated conversation')}</b><small>${t('Exemplo local com dados fictícios','Local example with fictional data')}</small>${choices('questions',t(['Serviços','Preço','Prazo'],['Services','Price','Deadline']))}<div aria-live="polite" id="answer"></div></div></div>`)
 const bank=feature(t('Conciliação de pagamentos','Payment matching'),t('Demonstração interativa · Dados fictícios','Interactive demo · Synthetic data'),t('Montei uma conferência de pagamentos para separar casos simples de exceções. Teste uma transferência repetida ou um valor incorreto. A comparação usa regras locais e nenhuma transação é enviada.','I built a payment check to separate routine matches from exceptions. Try a duplicate transfer or an incorrect amount. The comparison runs locally and never submits a transaction.'),`<div class="stage ledger"><div class="app"><b>${t('Conferir recebimento','Check a payment')}</b><div class="row"><span>${t('Fatura','Invoice')} F-082</span><b>€ 480,00</b></div><div id="payment" class="row"></div>${choices('transactions',t(['Normal','Divergente','Duplicado'],['Match','Mismatch','Duplicate']))}<p id="result" aria-live="polite"></p></div></div>`)
 const power=small('PowerFit',t('Piloto pago · React e Supabase','Paid pilot · React & Supabase'),t('Desenvolvi um painel para um personal trainer organizar treinos e acompanhar alunos. Trabalhei na modelagem em PostgreSQL. A demonstração pública usa armazenamento local.','I built a workspace for a trainer to assign workouts and follow student progress. I worked on the PostgreSQL data model. The public demo runs on browser storage.'),link('https://powerfit-app.vercel.app',t('Abrir PowerFit','Open PowerFit'))+link(git+'/powerfit-app',t('Ver código','View code')))
 const hunter=small('Hunter Jobs',t('Projeto próprio · TypeScript','Independent project · TypeScript'),t('Reuni vagas de diferentes fontes em uma fila de revisão. O sistema padroniza os dados, identifica anúncios repetidos e ordena as oportunidades. O repositório usa exemplos fictícios.','I brought job listings from multiple sources into one review queue. The pipeline normalizes records, flags duplicates and ranks opportunities. The public repository uses synthetic examples.'),link(git+'/hunter-jobs',t('Explorar no GitHub','Explore on GitHub')))
 const pair=(a,b)=>'<div class="details">'+a+b+'</div>'
 const pitch=(pt,eng)=>link('mailto:'+email+'?subject='+encodeURIComponent(t(pt,eng)),t(pt,eng),'txt')
-const voice=feature(t('Voz para atendimento e vendas','Voice for service and sales'),t('Em desenvolvimento · Áudios e ligações','In development · Voice notes and calls'),t('Estou desenvolvendo uma extensão do agente para responder por áudio e atender ligações. Na recepção, a assistente pergunta o melhor horário para a consulta. Em vendas, entender o pedido e passar a negociação à equipe.','I’m extending the agent to handle voice notes and calls. A receptionist can collect scheduling preferences. A sales assistant can clarify a request before passing negotiations to the team.'),`<div class="stage sound"><div class="soundbox"><div class="row"><b>${t('Prévia de voz','Voice preview')}</b><span>DM / AUDIO</span></div>${choices('voices',t(['Recepção','Vendas'],['Reception','Sales']))}<div class="player"><button id="listen" aria-label="${t('Ouvir exemplo','Play sample')}"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3L21 12 6 21Z"/></svg></button><div aria-hidden="true" class="wave">${Array.from({length:58},(_,i)=>'<i style="--height:'+Math.round(9+Math.abs(Math.sin(i*.63)*Math.sin(i*.16))*70+9*Math.cos(i*.43))+'%;--lag:-'+(i*31)+'ms"></i>').join('')}</div></div><p id="scripted" aria-live="polite"></p><small id="audioNote"></small></div></div>`,pitch('Conversar sobre um piloto','Discuss a pilot'))
-const flow=feature('QuoteFlow',t('Protótipo · React, Express e SQLite','Prototype · React, Express & SQLite'),t('Do catálogo à proposta, acompanhei o caminho de um pedido até a fila comercial. Nesta versão reduzida, escolha a tiragem e veja o orçamento entrar na fila de revisão. Os preços são fictícios.','I built a path from a catalog request to a quote in a sales pipeline. In this condensed demo, select a print run and queue a quote for review. Prices are fictional.'),`<div class="stage quote"><div class="app"><div class="row"><b>QuoteFlow</b><small>${t('Simulação','Simulation')}</small></div><div class="order"><div class="print" aria-hidden="true">Aa.</div><div><strong>${t('Cartões de visita','Business cards')}</strong><p>${t('Frente e verso • 350 g','Double-sided • 350 gsm')}</p></div></div>${choices('qty',['100','250','500'])}<div class="row total"><span>${t('Total estimado','Estimate')}</span><b id="total"></b></div><button id="submitQuote" class="btn"></button><small aria-live="polite" id="statusQuote"></small></div></div>`)
+const voice=feature(t('Atendimento por voz','Voice for service and sales'),t('Em desenvolvimento · Áudios e ligações','In development · Voice notes and calls'),t('Estou desenvolvendo áudios e ligações para meu agente de WhatsApp. Compare a recepcionista que combina um horário com a vendedora que ajuda a escolher um tênis.','I’m developing voice notes and calls for my WhatsApp agent. Try a clinic receptionist scheduling a visit or a sales assistant helping a runner choose shoes.'),`<div class="stage sound"><div class="soundbox"><div class="row"><b>${t('Prévia de voz','Voice preview')}</b><span>DM / AUDIO</span></div>${choices('voices',t(['Recepção','Vendas'],['Reception','Sales']))}<div class="player"><button id="listen" aria-label="${t('Ouvir exemplo','Play sample')}"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3L21 12 6 21Z"/></svg></button><div aria-hidden="true" class="wave">${Array.from({length:58},(_,i)=>'<i style="--height:'+Math.round(9+Math.abs(Math.sin(i*.63)*Math.sin(i*.16))*70+9*Math.cos(i*.43))+'%;--lag:-'+(i*31)+'ms"></i>').join('')}</div></div><p id="scripted" aria-live="polite"></p><small id="audioNote"></small></div></div>`,pitch('Conversar sobre um piloto','Discuss a pilot'))
+const flow=feature('QuoteFlow',t('Protótipo · React, Express e SQLite','Prototype · React, Express & SQLite'),t('Criei um sistema que transforma pedidos de catálogo em propostas para a equipe comercial. Nesta versão reduzida, escolha a tiragem e veja o orçamento entrar na fila de revisão. Os preços são fictícios.','I built a path from a catalog request to a quote in a sales pipeline. In this condensed demo, select a print run and queue a quote for review. Prices are fictional.'),`<div class="stage quote"><div class="app"><div class="row"><b>QuoteFlow</b><small>${t('Simulação','Simulation')}</small></div><div class="order"><div class="print" aria-hidden="true">Aa.</div><div><strong>${t('Cartões de visita','Business cards')}</strong><p>${t('Frente e verso • 350 g','Double-sided • 350 gsm')}</p></div></div>${choices('qty',['100','250','500'])}<div class="row total"><span>${t('Total estimado','Estimate')}</span><b id="total"></b></div><button id="submitQuote" class="btn"></button><small aria-live="polite" id="statusQuote"></small></div></div>`)
 const leads=feature('Lead Intelligence OS',t('Sistema interno · React, Express e Gmail API','Internal system · React, Express & Gmail API'),t('Criei este painel para organizar minha prospecção B2B. Ele reúne oportunidades de várias fontes, identifica empresas já contatadas e prioriza novos leads. Eu reviso cada abordagem antes do envio. Teste o filtro com dados fictícios.','I built this dashboard for my own B2B prospecting. It brings leads from multiple sources into one queue, flags companies I’ve already contacted and ranks new opportunities. I review each message before sending it. Try the filter with sample data.'),`<div class="stage crm"><div class="app"><div class="row"><b>${t('Fila comercial','Sales queue')}</b><b id="count"></b></div><small>${t('Demonstração local','Local demo')}</small>${choices('filter',t(['Todas','Para revisar'],['All','Review queue']))}<div id="records" aria-live="polite"></div></div></div>`,pitch('Quero organizar meus leads','Discuss my sales workflow'))
 const shop=small('Empório Assist',t('Protótipo público · Python, Gemini e SQLite','Public prototype · Python, Gemini & SQLite'),t('Um assistente de loja de instrumentos que consulta o catálogo e as políticas antes de responder. Documentei 44 testes locais e cinco conversas com o modelo para mostrar as consultas realizadas.','An instrument shop assistant that checks catalog and policy information before replying. I documented 44 local tests and five model conversations showing the tools it used.'),link(git+'/emporio-assist-artefact',t('Ver código e exemplos','View code and examples')))
 const adapters=small('AI Provider Adapters',t('Projeto experimental · APIs e streaming','Experimental project · APIs & streaming'),t('Criei adaptadores para usar diferentes modelos de IA pela mesma interface. Trabalhei na entrega gradual das respostas, no controle de sessões e no registro de falhas.','I built adapters so different AI models can use one interface. I worked on streaming replies, session handling and error reporting.'),pitch('Conversar sobre integrações','Discuss integrations'))
@@ -36,15 +36,32 @@ const offers=[
 [t('Parceria mensal para agências','Ongoing agency support'),t('Posso assumir ajustes de sites, novas páginas de campanha e manutenção das integrações. Combinamos horas, prioridades e prazos por escrito a cada ciclo.','I can handle site updates, campaign pages and integration maintenance. We agree on hours, priorities and delivery dates in writing each cycle.')]]
 if(web)offers.unshift(offers.pop())
 if(ai)offers.unshift(offers.splice(1,1)[0])
-const switcher=lang=>`<a ${(lang==='en')===en?'aria-current="page"':''} href="/?lang=${lang}&work=${mode}">${lang.toUpperCase()}</a>`
-document.body.innerHTML=`<div class="wrap"><header><a href="#top" aria-label="Davi Monteles" class="logo">dm<i></i></a><nav>${link('#work',work,'')}${link('#services',service,'')}${link('#about',t('Sobre','About'),'')}</nav><div class="row"><div class="lang">${switcher('pt')}${switcher('en')}</div>${link('#contact',contact,'btn')}</div></header>
-<main id="top"><div class="hero"><div><div class="label">${t('Aberto a novos projetos','Open to new projects')}</div><h1>Davi<br>Monteles<em>.</em></h1><div class="role">${role}</div><p>${lead}</p><div class="actions">${link('#work',t('Ver projetos','Explore work'),'btn accent')}${link('mailto:'+email,mailIcon+t('Enviar e-mail','Email me'),'btn')}</div></div>
-<figure><img fetchpriority="high" src="/davi.webp" alt="Davi Monteles"><svg aria-hidden="true" class="star" viewBox="-50 -50 100 100">${Array.from({length:8},(_,i)=>'<rect width="9" height="100" x="-4.5" y="-50" transform="rotate('+22.5*i+')"/>').join('')}</svg><span aria-hidden="true">Davi Monteles</span></figure></div>
-<section id="work"><div class="bar"><h2>${t('Projetos','Selected work')}<em>.</em></h2><div class="tabs">${['all','web','ai'].map((v,i)=>`<a href="/?lang=${t('pt','en')}&work=${v}#work" ${v===mode?'aria-current="page"':''}>${[t('Todos','All'),'Web',t('Automação','Automation')][i]}</a>`).join('')}</div></div>
+const switcher=lang=>`<a ${(lang==='en')===en?'aria-current="page"':''} href="/${mode==='all'?'dev':mode}/${lang}">${lang.toUpperCase()}</a>`
+const spark=`<svg class="spark" viewBox="-25 -25 50 50" aria-hidden="true">${Array.from({length:6},(_,i)=>'<rect x="-3" y="-25" width="6" height="50" transform="rotate('+30*i+')"/>').join('')}</svg>`
+const menuLinks=link('#work',work,'')+link('#services',service,'')+link('#about',t('Sobre','About'),'')
+const locationTag=t('Chapadinha, Brasil','Chapadinha, Brazil')
+const caseJump=web?'#quoteflow':'#voice'
+const direct=web?t('Simular orçamento','Try QuoteFlow'):t('Prévia de voz','Voice demo')
+const intro=t('Disponível para projetos','Open for projects')
+const toolsIntro=ai?t('Agentes de IA e automação','AI agents & automation'):web?t('Desenvolvedor web','Web developer'):t('Desenvolvedor web e de IA','Web & AI developer')
+document.body.innerHTML=`<div class="wrap"><header><a href="#top" aria-label="Davi Monteles" class="logo">dm<i></i></a><nav>${menuLinks}</nav><div class="row"><div class="lang">${switcher('pt')}${switcher('en')}</div>${link('#contact',contact,'btn')}<button id="menu" aria-controls="mobileNav" aria-expanded="false" aria-label="Menu"><i></i><i></i></button></div><div id="mobileNav" hidden>${menuLinks}</div></header>
+<main id="top"><div class="hero">
+<div class="intro"><div class="label">${spark}${toolsIntro}</div>
+<h1>Davi <span>Monteles<em>.</em></span></h1></div>
+<figure><img fetchpriority="high" src="/davi.webp" alt="Davi Monteles" width="1212" height="1536">
+<svg class="ink" viewBox="0 0 600 630" fill="none" aria-hidden="true">
+<path d="M116 535C-32 550 23 351 164 205 335 28 558 -27 575 86 593 207 348 501 125 526 3 540 28 385 121 267" pathLength="1" />
+</svg>
+<span aria-hidden="true">Davi Monteles</span>
+</figure>
+<div class="caption"><p>${lead}</p>
+<div class="actions">${link('#work',t('Ver projetos','View work'),'btn accent')}${link(caseJump,'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3L17 10 6 17Z"/></svg>'+direct,'listenLink')}</div></div></div>
+<div class="deskline"><div class="label">${intro}</div><span>${locationTag} &nbsp; / &nbsp; <time id="clock"></time></span><div class="social">${link(git,'GitHub','')}${link('https://www.linkedin.com/in/davi-monteles-9888333a8/','LinkedIn','')}</div></div>
+<section id="work"><div class="bar"><h2>${t('Projetos','Selected work')}<em>.</em></h2><div class="tabs">${['all','web','ai'].map((v,i)=>`<a href="/${v==='all'?'dev':v}/${t('pt','en')}#work" ${v===mode?'aria-current="page"':''}>${[t('Todos','All'),'Web',t('Automação','Automation')][i]}</a>`).join('')}</div></div>
 ${web?prime+flow+pair(power,palm):ai?agent+voice+leads+pair(shop,adapters)+archive(bank+pair(hunter,creative)):prime+agent+voice+leads+flow+pair(power,shop)+archive(bank+pair(hunter,discord)+pair(palm,creative)+pair(adapters,''))}</section>
 <section class="services" id="services"><h2>${t('Serviços','Services')}<em>.</em></h2><div>${offers.map(([n,d])=>'<article><h3>'+n+'</h3><p>'+d+'</p></article>').join('')}<div class="actions">${pitch('Quero apoio mensal','Discuss monthly support')}</div></div></section>
 <section id="about" class="services"><h2>${t('Sobre mim','About me')}<em>.</em></h2><div><p>${t('Sou de Chapadinha, Maranhão. Desde março de 2026, desenvolvo projetos próprios e para clientes. Gosto de começar com uma parte que você possa testar cedo, mostrar o que já funciona e ajustar o próximo passo com você. Trabalho remotamente em português e por escrito em inglês.','I’m based in Chapadinha, Brazil. Since March 2026 I’ve been building software for clients and my own business. I like to start with something you can test early, show what works and agree on the next step together. I work remotely in Portuguese and written English.')}</p><div class="actions">${link('/Davi_Monteles_'+t('Automacao_PT','Automation_EN')+'.pdf',t('CV de automação','Automation résumé'))}${link('/Davi_Monteles_Frontend_EN.pdf',t('CV de frontend (EN)','Frontend résumé'))}</div></div></section></main></div>
-<footer id="contact"><div class="wrap"><h2>${t('Vamos conversar?','What are you building?')}</h2><p>${t('Me conte o que precisa mudar, o prazo e se você procura um projeto pontual ou apoio mensal.','Tell me what needs to change, your timeline and whether you need a one-off project or ongoing help.')}</p><div class="actions">${link('mailto:'+email,mailIcon+email,'btn accent')}<button class="txt" id="copy">${t('Copiar e-mail','Copy email')}</button></div><div class="row"><span>Davi Monteles © 2026 · Brasil (UTC−3)</span><div class="social">${link('https://contra.com/davi_monteles_ly96d0y2/work','Contra','') +link(git,'GitHub','')}${link('https://www.linkedin.com/in/davi-monteles-9888333a8/','LinkedIn','')}</div></div></div></footer>`
+<footer id="contact"><div class="wrap"><h2>${t('Vamos conversar?','What are you building?')}</h2><p>${t('Me conte o que você precisa, em quanto tempo e se procura um projeto pontual ou uma parceria mensal.','Tell me what needs to change, your timeline and whether you need a one-off project or ongoing help.')}</p><div class="actions">${link('mailto:'+email,mailIcon+email,'btn accent')}<button class="txt" id="copy">${t('Copiar e-mail','Copy email')}</button></div><div class="row"><span>Davi Monteles © 2026 · Brasil (UTC−3)</span><div class="social">${link('https://contra.com/davi_monteles_ly96d0y2/work','Contra','') +link(git,'GitHub','')}${link('https://www.linkedin.com/in/davi-monteles-9888333a8/','LinkedIn','')}</div></div></div></footer>`
 function bind(id,update){
  const group=document.getElementById(id)
  if(!group)return
@@ -72,8 +89,33 @@ for(const [k,id] of Object.entries({sound:'voice',chat:'whatsapp',crm:'leads',qu
  const el=document.querySelector('.stage.'+k)?.closest('article')
  if(el)el.id=id
 }
-if(['#voice','#whatsapp','#leads','#quoteflow'].includes(location.hash))document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'})
+
 const byId=id=>document.getElementById(id)
+const mobileMenu=byId('menu')
+function menuOpen(open){
+ mobileMenu.setAttribute('aria-expanded',String(open))
+ byId('mobileNav').hidden=!open
+}
+mobileMenu.onclick=()=>menuOpen(byId('mobileNav').hidden)
+document.addEventListener('click',e=>{if(!mobileMenu.contains(e.target))menuOpen(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!byId('mobileNav').hidden){menuOpen(false);mobileMenu.focus()}})
+const localTime=new Intl.DateTimeFormat('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Fortaleza'})
+const tick=()=>byId('clock').textContent=localTime.format(new Date())
+tick()
+setInterval(tick,20000)
+document.querySelectorAll('.case').forEach(el=>{
+ const tag=el.querySelector('.tag')
+ const title=el.querySelector('h3')
+ const head=document.createElement('div')
+ head.className='caseHead'
+ head.append(tag,title)
+ el.prepend(head)
+})
+document.querySelectorAll('nav a,#mobileNav a').forEach(a=>a.addEventListener('click',()=>menuOpen(false)))
+
+// Supply only recordings cleared for commercial publication, in reception / sales order.
+const recordings={pt:['',''],en:['','']}
+let clip=null,source=''
 const audioHelp=t('Voz do navegador com roteiro fictício. Nenhuma ligação é feita.','Scripted browser voice. No calls are placed.')
 let playing=false, utterance, timer, transcript
 function captions(){
@@ -99,21 +141,33 @@ function stopVoice(){
  if(!playing)return
  playing=false
  utterance=null
+ if(clip){clip.pause();clip=null}
  if(timer){clearInterval(timer);timer=null;byId('scripted').textContent=transcript;byId('scripted').setAttribute('aria-live','polite')}
  window.speechSynthesis?.cancel()
  byId('listen').classList.remove('active')
  byId('listen').setAttribute('aria-label',t('Ouvir exemplo','Play sample'))
- byId('audioNote').textContent=audioHelp
+ byId('audioNote').textContent=source?t('Roteiro fictício. Nenhuma ligação é feita.','Fictional script. No calls are placed.'):audioHelp
 }
 bind('voices',i=>{
  stopVoice()
- byId('scripted').textContent=t(['Oi, sou a assistente virtual da clínica. Qual dia você prefere? Posso consultar os horários da manhã ou da tarde.','Olá, sou a assistente virtual da loja. Você procura um presente ou algo para você? Posso separar algumas opções.'],['Hi, I’m the clinic’s virtual receptionist. Which day works best? I can check morning or afternoon appointments.','Hi, I’m the shop’s virtual assistant. Are you looking for a gift or something for yourself? I can suggest a few options.'])[i]
- byId('audioNote').textContent=audioHelp
+ source=recordings[t('pt','en')][i]
+ byId('scripted').textContent=t(['Oi, Ana! Sou a Lia, assistente virtual da clínica. Vi que você prefere de manhã. Tenho terça às nove ou quinta às dez. Qual fica melhor pra você?','Oi, Lucas! Aqui é a Nina, assistente virtual da loja. Pra correr no asfalto, eu separaria dois modelos. Você prefere um tênis mais leve ou com mais amortecimento?'],['Hi, Ana! I’m Lia, the clinic’s virtual receptionist. I saw you prefer mornings. I have Tuesday at nine or Thursday at ten. Which works better for you?','Hey, Lucas! I’m Nina, the store’s virtual assistant. For road running, I’d narrow it down to two pairs. Do you prefer a lighter shoe or a bit more cushioning?'])[i]
+ byId('audioNote').textContent=source?t('Roteiro fictício. Nenhuma ligação é feita.','Fictional script. No calls are placed.'):audioHelp
 })
 if(byId('listen')){
  const fail=captions
  byId('listen').onclick=()=>{
   if(playing)return stopVoice()
+  if(source){
+   const a=new Audio(source)
+   clip=a
+   playing=true
+   byId('listen').classList.add('active')
+   byId('listen').setAttribute('aria-label',t('Parar','Stop'))
+   a.onended=()=>{if(a===clip)stopVoice()}
+   a.play().catch(()=>{if(a===clip)fail()})
+   return
+  }
   if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return fail()
   const u=new SpeechSynthesisUtterance(byId('scripted').textContent)
   u.lang=t('pt-BR','en-US')
@@ -122,7 +176,7 @@ if(byId('listen')){
   if(available.length&&!same.length)return fail()
   const best=same.find(v=>v.lang===u.lang&&/natural|premium|enhanced/i.test(v.name))||same.find(v=>v.lang===u.lang)||same[0]
   if(best)u.voice=best
-  u.rate=1
+  u.rate=.98
   u.onend=()=>{if(utterance===u)stopVoice()}
   u.onerror=()=>{if(utterance===u)fail()}
   playing=true
@@ -154,4 +208,15 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&window.IntersectionO
  if(e.isIntersecting){e.target.classList.add('seen');view.unobserve(e.target)}
  }),{threshold:.06})
  document.querySelectorAll('.case,.details article,.services article').forEach(el=>view.observe(el))
+}
+
+const validTargets=['#work','#services','#about','#contact','#voice','#whatsapp','#leads','#quoteflow']
+function syncTargets(){
+ const hash=validTargets.includes(location.hash)?location.hash:''
+ document.querySelectorAll('.lang a').forEach(a=>a.hash=hash)
+}
+window.addEventListener('hashchange',syncTargets)
+syncTargets()
+if(validTargets.includes(location.hash)){
+ document.fonts.ready.then(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'}))
 }
