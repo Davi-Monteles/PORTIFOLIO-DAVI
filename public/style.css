@@ -45,3 +45,37 @@ footer .txt:hover{color:#ff947d}.social{display:flex;gap:20px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media(max-width:380px){.hero .btn,footer .btn{padding:0 13px;font-size:14px}.hero .actions{gap:8px}.hero .btn svg{display:none}.tabs a{font-size:14px;padding:10px 12px}}
 .details article:only-child{grid-column:1/-1}.details article:only-child p{max-width:68ch}
+
+/* Project demos */
+.sound{background:radial-gradient(ellipse at 92% -10%,#83351f 0%,transparent 58%),#171616;color:white}
+.soundbox{width:100%}.soundbox .row{margin-bottom:24px}.soundbox span{font-size:12px;letter-spacing:.13em}
+.soundbox button{border-color:#93827e}.soundbox button[aria-pressed=true]{background:#fff;color:#151515}
+.soundbox p{color:white;font-size:1.1rem;min-height:5em}.soundbox small{display:block;color:#d5cfcb;margin-top:18px}
+.player,.wave{display:flex;align-items:center;gap:18px}.player{margin:22px 0}.wave{flex:1;justify-content:space-between;gap:0;height:80px}
+.wave i{height:var(--height);width:1%;background:#ff794f;border-radius:7px}
+#listen{border-radius:50%;width:54px;height:54px;background:var(--red);color:#151515;display:grid;place-items:center}
+#listen.active svg{display:none}#listen.active:after{content:'';width:16px;height:16px;border-radius:2px;background:currentColor}
+.quote{background:#d3ccfa}.quote .row small,.crm .row small{margin:0}
+.order{display:flex;align-items:center;gap:20px;margin:22px 0}
+.print{display:grid;place-items:center;min-width:85px;aspect-ratio:1.55;background:#523ae6;color:white;box-shadow:-3px 3px white,-5px 5px #17133b;font:bold 30px Georgia;transform:rotate(-7deg)}
+.total{margin:18px 0}.total b{font-size:1.45rem;letter-spacing:-.04em}
+#statusQuote{margin:10px 0 0}
+.crm{background:#cbdcf5}.crm .choices{margin-bottom:14px}.crm .row{gap:6px}#records{min-height:210px}#records .row{padding:12px 0;border-top:1px solid #ddd}#records span{font-weight:bold;flex:1}#records b,#count{font-variant-numeric:tabular-nums;color:#2350b4}#records b{width:26px;text-align:right}
+.archive summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-block:1px solid var(--line);cursor:pointer;font-size:1.3rem;font-weight:bold}.archive summary:after{content:'+';font-size:1.7rem}.archive[open] summary:after{content:'−'}.archive[open] summary{margin-bottom:30px}
+@media(min-width:1001px){#work>.case:nth-of-type(even){grid-template-columns:39% 55%}#work>.case:nth-of-type(even) .stage{grid-column:2;grid-row:1}}
+@media(max-width:460px){.sound{padding:8%}.print{min-width:60px;font-size:23px}.order{gap:14px}.soundbox p{font-size:1rem}.wave{height:60px}.app .choices button{padding:10px 11px}.quote .btn{font-size:14px}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes rotate{from{transform:rotate(-36deg)}to{transform:rotate(12deg)}}
+@keyframes beat{from{transform:scaleY(.35)}to{transform:scaleY(1.12)}}
+@media(prefers-reduced-motion:no-preference){
+ .hero>div>*{animation:rise .55s cubic-bezier(.18,.65,.22,1) backwards}
+ .hero h1{animation-delay:.06s}.hero .role{animation-delay:.12s}.hero p{animation-delay:.18s}.hero .actions{animation-delay:.23s}
+ .star{animation:rotate 1.1s cubic-bezier(.15,.76,.21,1);transition:transform .55s}
+ figure:hover .star{transform:rotate(57deg)}
+ .seen{animation:rise .52s ease-out backwards}
+ #answer .bubble,#records .row{animation:rise .28s ease-out backwards}
+ #answer .out{animation-delay:.15s}
+ #listen.active+.wave i{animation:beat .42s ease-in-out var(--lag) alternate infinite}
+ .frame{transition:transform .55s}.case:hover .frame{transform:scale(1.025)}
+}
+.case{scroll-margin-top:36px}.soundbox #scripted{min-height:5.4em}@media(max-width:520px){.soundbox #scripted{min-height:7.9em}}
