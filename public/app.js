@@ -20,7 +20,16 @@ const bank=feature(t('Conciliação de pagamentos','Payment matching'),t('Demons
 const hunter=small('Hunter Jobs',t('Projeto próprio · TypeScript','Independent project · TypeScript'),t('Reuni vagas de diferentes fontes em uma fila de revisão. O sistema padroniza os dados, identifica anúncios repetidos e ordena as oportunidades. O repositório usa exemplos fictícios.','I brought job listings from multiple sources into one review queue. The pipeline normalizes records, flags duplicates and ranks opportunities. The public repository uses synthetic examples.'),link(git+'/hunter-jobs',t('Explorar no GitHub','Explore on GitHub')))
 const pair=(a,b)=>'<div class="details">'+a+b+'</div>'
 const pitch=(pt,eng)=>link('mailto:'+email+'?subject='+encodeURIComponent(t(pt,eng)),t(pt,eng),'txt')
-const voice=feature(t('Atendimento por voz','Voice for service and sales'),t('Em desenvolvimento · Áudios e ligações','In development · Voice notes and calls'),t('Estou desenvolvendo áudios e ligações para meu agente de WhatsApp. Compare a recepcionista que combina um horário com a vendedora que ajuda a escolher um tênis.','I’m developing voice notes and calls for my WhatsApp agent. Try a clinic receptionist scheduling a visit or a sales assistant helping a runner choose shoes.'),`<div class="stage sound"><div class="soundbox"><div class="row"><b>${t('Prévia de voz','Voice preview')}</b><span>DM / AUDIO</span></div>${choices('voices',t(['Recepção','Vendas'],['Reception','Sales']))}<div class="player"><button id="listen" aria-label="${t('Ouvir exemplo','Play sample')}"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3L21 12 6 21Z"/></svg></button><div aria-hidden="true" class="wave">${Array.from({length:58},(_,i)=>'<i style="--height:'+Math.round(9+Math.abs(Math.sin(i*.63)*Math.sin(i*.16))*70+9*Math.cos(i*.43))+'%;--lag:-'+(i*31)+'ms"></i>').join('')}</div></div><p id="scripted" aria-live="polite"></p><small id="audioNote"></small></div></div>`,pitch('Conversar sobre um piloto','Discuss a pilot'))
+const stories=t([
+ ['Ótica','Quanto custa uma lente multifocal?','Oi! Sou a assistente virtual da ótica. Sobre a lente multifocal, o valor depende da sua receita e da armação que você escolher. Então, eu não quero te passar um preço errado. Você consegue me mandar uma foto da receita? Aí eu já deixo tudo pronto pra equipe te passar as opções certinhas. Se preferir, também posso agendar uma visita. Fica melhor de manhã ou à tarde?','Orçamento','A equipe confirma o valor com a receita e a armação em mãos.','Visita','A assistente pergunta o melhor turno e consulta a agenda.'],
+ ['Clínica','Tem horário de manhã?','Oi, Ana! Sou a Lia, assistente virtual da clínica. Vi que você prefere de manhã. Tenho terça às nove ou quinta às dez. Qual fica melhor pra você?','Terça, 9h','A Lia confere se terça às nove continua livre antes de pedir sua confirmação.','Quinta, 10h','A Lia confere se quinta às dez continua livre antes de pedir sua confirmação.'],
+ ['Loja','Quero um tênis pra correr no asfalto.','Oi, Lucas! Aqui é a Nina, assistente virtual da loja. Pra correr no asfalto, eu separaria dois modelos. Você prefere um tênis mais leve ou com mais amortecimento?','Mais leve','A Nina pergunta a numeração e filtra os modelos leves em estoque.','Amortecimento','A Nina verifica a numeração e compara as opções com mais amortecimento.']
+],[
+ ['Optical','How much are progressive lenses?','Hi! I’m the optical shop’s virtual assistant. The price of progressive lenses depends on your prescription and the frame you choose. I don’t want to give you an inaccurate quote. Could you send me a photo of your prescription? That way I can get everything ready for the team to walk you through your options. I can also schedule a visit if you prefer. Would morning or afternoon work better?','Get a quote','The team checks the prescription and frame before confirming a price.','Visit the shop','The assistant asks what time of day works and checks availability.'],
+ ['Clinic','Do you have any morning appointments?','Hi, Ana! I’m Lia, the clinic’s virtual receptionist. I saw you prefer mornings. I have Tuesday at nine or Thursday at ten. Which works better for you?','Tue, 9 am','Lia checks that Tuesday at nine is still open before asking you to confirm.','Thu, 10 am','Lia checks that Thursday at ten is still open before asking you to confirm.'],
+ ['Retail','I need shoes for road running.','Hey, Lucas! I’m Nina, the store’s virtual assistant. For road running, I’d narrow it down to two pairs. Do you prefer a lighter shoe or a bit more cushioning?','Lighter','Nina asks for your size and filters in-stock lightweight shoes.','More cushion','Nina checks your size and compares options with extra cushioning.']
+])
+const voice=feature(t('Áudios no WhatsApp','WhatsApp voice notes'),t('Protótipo interativo · Voz em desenvolvimento','Interactive prototype · Voice in development'),t('Escolha um negócio, ouça uma resposta e toque na opção que você daria como cliente. Preços, descontos e prazos só são confirmados pela equipe ou com uma regra aprovada.','Choose a business, listen to a reply and select your answer as the customer. Prices, discounts and deadlines require an approved rule or a team member’s confirmation.'),`<div class="stage sound"><div class="soundbox"><div class="row"><b>${t('Conversa simulada','Sample conversation')}</b><span>${t("VOZ IA · PT-BR","AI VOICE · PT-BR")}</span></div>${choices('voices',stories.map(x=>x[0]))}<div id="asked"></div><div class="player"><button id="listen" aria-label="${t('Ouvir exemplo','Play sample')}"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3L21 12 6 21Z"/></svg></button><div aria-hidden="true" class="wave">${Array.from({length:58},(_,i)=>'<i style="--height:'+Math.round(9+Math.abs(Math.sin(i*.63)*Math.sin(i*.16))*70+9*Math.cos(i*.43))+'%;--lag:-'+(i*31)+'ms"></i>').join('')}</div><output id="elapsed" aria-live="off"></output></div><p id="scripted" aria-live="polite"></p><div id="replies" class="choices"></div><div id="handoff" role="status"></div><small id="audioNote" role="status"></small></div></div>`,pitch('Quero um agente para minha empresa','Discuss a WhatsApp agent'))
 const flow=feature('QuoteFlow',t('Protótipo · React, Express e SQLite','Prototype · React, Express & SQLite'),t('Criei um sistema que transforma pedidos de catálogo em propostas para a equipe comercial. Nesta versão reduzida, escolha a tiragem e veja o orçamento entrar na fila de revisão. Os preços são fictícios.','I built a path from a catalog request to a quote in a sales pipeline. In this condensed demo, select a print run and queue a quote for review. Prices are fictional.'),`<div class="stage quote"><div class="app"><div class="row"><b>QuoteFlow</b><small>${t('Simulação','Simulation')}</small></div><div class="order"><div class="print" aria-hidden="true">Aa.</div><div><strong>${t('Cartões de visita','Business cards')}</strong><p>${t('Frente e verso • 350 g','Double-sided • 350 gsm')}</p></div></div>${choices('qty',['100','250','500'])}<div class="row total"><span>${t('Total estimado','Estimate')}</span><b id="total"></b></div><button id="submitQuote" class="btn"></button><small aria-live="polite" id="statusQuote"></small></div></div>`)
 const leads=feature('Lead Intelligence OS',t('Sistema interno · React, Express e Gmail API','Internal system · React, Express & Gmail API'),t('Criei este painel para organizar minha prospecção B2B. Ele reúne oportunidades de várias fontes, identifica empresas já contatadas e prioriza novos leads. Eu reviso cada abordagem antes do envio. Teste o filtro com dados fictícios.','I built this dashboard for my own B2B prospecting. It brings leads from multiple sources into one queue, flags companies I’ve already contacted and ranks new opportunities. I review each message before sending it. Try the filter with sample data.'),`<div class="stage crm"><div class="app"><div class="row"><b>${t('Fila comercial','Sales queue')}</b><b id="count"></b></div><small>${t('Demonstração local','Local demo')}</small>${choices('filter',t(['Todas','Para revisar'],['All','Review queue']))}<div id="records" aria-live="polite"></div></div></div>`,pitch('Quero organizar meus leads','Discuss my sales workflow'))
 const adapters=small('AI Provider Adapters',t('Projeto experimental · APIs e streaming','Experimental project · APIs & streaming'),t('Criei adaptadores para usar diferentes modelos de IA pela mesma interface. Trabalhei na entrega gradual das respostas, no controle de sessões e no registro de falhas.','I built adapters so different AI models can use one interface. I worked on streaming replies, session handling and error reporting.'),pitch('Conversar sobre integrações','Discuss integrations'))
@@ -43,8 +52,8 @@ const switcher=lang=>`<a ${(lang==='en')===en?'aria-current="page"':''} href="/$
 const spark=`<svg class="spark" viewBox="-25 -25 50 50" aria-hidden="true">${Array.from({length:6},(_,i)=>'<rect x="-3" y="-25" width="6" height="50" transform="rotate('+30*i+')"/>').join('')}</svg>`
 const menuLinks=link('#work',work,'')+link('#services',service,'')+link('#about',t('Sobre','About'),'')
 const locationTag=t('Chapadinha, Brasil','Chapadinha, Brazil')
-const caseJump=ai?'#voice':web?'#quoteflow':'#powerfit'
-const direct=web?t('Simular orçamento','Try QuoteFlow'):ai?t('Prévia de voz','Voice demo'):t('Testar PowerFit','Try PowerFit')
+const caseJump=web?'#quoteflow':'#voice'
+const direct=web?t('Simular orçamento','Try QuoteFlow'):t('Ouvir atendimento','Try voice demo')
 const intro=t('Disponível para projetos','Open for projects')
 const toolsIntro=ai?t('Agentes de IA e automação','AI agents & automation'):web?t('Desenvolvedor web','Web developer'):t('Desenvolvedor web e de IA','Web & AI developer')
 document.body.innerHTML=`<div class="wrap"><header><a href="#top" aria-label="Davi Monteles" class="logo">dm<i></i></a><nav>${menuLinks}</nav><div class="row"><div class="lang">${switcher('pt')}${switcher('en')}</div>${link('#contact',contact,'btn')}<button id="menu" aria-controls="mobileNav" aria-expanded="false" aria-label="Menu"><i></i><i></i></button></div><div id="mobileNav" hidden>${menuLinks}</div></header>
@@ -61,7 +70,7 @@ document.body.innerHTML=`<div class="wrap"><header><a href="#top" aria-label="Da
 <div class="actions">${link('#work',t('Ver projetos','View work'),'btn accent')}${link(caseJump,'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3L17 10 6 17Z"/></svg>'+direct,'listenLink')}</div></div></div>
 <div class="deskline"><div class="label">${intro}</div><span>${locationTag} &nbsp; / &nbsp; <time id="clock"></time></span><div class="social">${link(git,'GitHub','')}${link('https://www.linkedin.com/in/davi-monteles-9888333a8/','LinkedIn','')}</div></div>
 <section id="work"><div class="bar"><h2>${t('Projetos','Selected work')}<em>.</em></h2><div class="tabs">${['all','web','ai'].map((v,i)=>`<a href="/${v==='all'?'dev':v}/${t('pt','en')}#work" ${v===mode?'aria-current="page"':''}>${[t('Todos','All'),'Web',t('Automação','Automation')][i]}</a>`).join('')}</div></div>
-${web?power+prime+flow+pair(palm,discord):ai?agent+shop+voice+leads+archive(bank+pair(adapters,hunter)+pair(creative,'')):power+agent+shop+prime+voice+leads+archive(flow+bank+pair(hunter,discord)+pair(palm,creative)+pair(adapters,''))}</section>
+${web?power+prime+flow+pair(palm,discord):ai?agent+voice+shop+leads+archive(bank+pair(adapters,hunter)+pair(creative,'')):power+agent+voice+shop+prime+leads+archive(flow+bank+pair(hunter,discord)+pair(palm,creative)+pair(adapters,''))}</section>
 <section class="services" id="services"><h2>${t('Serviços','Services')}<em>.</em></h2><div>${offers.map(([n,d])=>'<article><h3>'+n+'</h3><p>'+d+'</p></article>').join('')}<div class="actions">${pitch('Quero apoio mensal','Discuss monthly support')}</div></div></section>
 <section id="about" class="services"><h2>${t('Sobre mim','About me')}<em>.</em></h2><div><p>${t('Sou de Chapadinha, Maranhão. Desde março de 2026, desenvolvo projetos próprios e para clientes. Gosto de começar com uma parte que você possa testar cedo, mostrar o que já funciona e ajustar o próximo passo com você. Trabalho remotamente em português e por escrito em inglês.','I’m based in Chapadinha, Brazil. Since March 2026 I’ve been building software for clients and my own business. I like to start with something you can test early, show what works and agree on the next step together. I work remotely in Portuguese and written English.')}</p><div class="actions">${link('/Davi_Monteles_'+t('Automacao_PT','Automation_EN')+'.pdf',t('CV de automação','Automation résumé'))}${link('/Davi_Monteles_Frontend_EN.pdf',t('CV de frontend (EN)','Frontend résumé'))}</div></div></section></main></div>
 <footer id="contact"><div class="wrap"><div class="contactGrid"><div><h2>${t('Vamos conversar?','Let’s talk.')}</h2><p>${t('Me conte o que precisa e o prazo que tem em mente. Podemos definir uma primeira entrega ou combinar apoio mensal.','Tell me what you need and when. We can scope a first delivery or plan ongoing support.')}</p><div class="contactLine">${link('mailto:'+email,email,'txt')}<button id="copy" class="txt">${t('Copiar e-mail','Copy email')}</button></div></div>${brief}</div><div class="row"><span>Davi Monteles © 2026 · Brasil (UTC−3)</span><div class="social">${link('https://contra.com/davi_monteles_ly96d0y2/work','Contra','') +link(git,'GitHub','')}${link('https://www.linkedin.com/in/davi-monteles-9888333a8/','LinkedIn','')}</div></div></div></footer>`
@@ -160,78 +169,59 @@ document.querySelectorAll('.case').forEach(el=>{
 })
 document.querySelectorAll('nav a,#mobileNav a').forEach(a=>a.addEventListener('click',()=>menuOpen(false)))
 
-// Supply only recordings cleared for commercial publication, in reception / sales order.
-const recordings={pt:['',''],en:['','']}
-let clip=null,source=''
-const audioHelp=t('Voz do navegador com roteiro fictício. Nenhuma ligação é feita.','Scripted browser voice. No calls are placed.')
-let playing=false, utterance, timer, transcript
-function captions(){
- stopVoice()
- const script=byId('scripted')
- transcript=script.textContent
- const words=transcript.split(' ')
- byId('audioNote').textContent=t('Sem voz disponível. Exibindo a transcrição.','Voice unavailable. Showing the transcript.')
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
- playing=true
- byId('listen').classList.add('active')
- byId('listen').setAttribute('aria-label',t('Parar','Stop'))
- script.setAttribute('aria-live','off')
- let pos=1
- script.textContent=words[0]
- timer=setInterval(()=>{
- pos+=1
- script.textContent=words.slice(0,pos).join(' ')
- if(pos>=words.length)stopVoice()
- },280)
+const recordings=['/audio/otica.mp3','/audio/clinica.mp3','/audio/loja.mp3']
+const note=t('Áudio de demonstração com voz sintética.','Recorded AI voice in Brazilian Portuguese. English translation above.')
+let clip=null, selected=0
+function clockVoice(seconds){
+ byId('elapsed').textContent='0:'+String(seconds).padStart(2,'0')
 }
 function stopVoice(){
- if(!playing)return
- playing=false
- utterance=null
- if(clip){clip.pause();clip=null}
- if(timer){clearInterval(timer);timer=null;byId('scripted').textContent=transcript;byId('scripted').setAttribute('aria-live','polite')}
- window.speechSynthesis?.cancel()
+ const old=clip
+ clip=null
+ if(old)old.pause()
  byId('listen').classList.remove('active')
  byId('listen').setAttribute('aria-label',t('Ouvir exemplo','Play sample'))
- byId('audioNote').textContent=source?t('Roteiro fictício. Nenhuma ligação é feita.','Fictional script. No calls are placed.'):audioHelp
+ clockVoice([25,10,11][selected])
+ byId('audioNote').textContent=note
 }
 bind('voices',i=>{
+ selected=i
  stopVoice()
- source=recordings[t('pt','en')][i]
- byId('scripted').textContent=t(['Oi, Ana! Sou a Lia, assistente virtual da clínica. Vi que você prefere de manhã. Tenho terça às nove ou quinta às dez. Qual fica melhor pra você?','Oi, Lucas! Aqui é a Nina, assistente virtual da loja. Pra correr no asfalto, eu separaria dois modelos. Você prefere um tênis mais leve ou com mais amortecimento?'],['Hi, Ana! I’m Lia, the clinic’s virtual receptionist. I saw you prefer mornings. I have Tuesday at nine or Thursday at ten. Which works better for you?','Hey, Lucas! I’m Nina, the store’s virtual assistant. For road running, I’d narrow it down to two pairs. Do you prefer a lighter shoe or a bit more cushioning?'])[i]
- byId('audioNote').textContent=source?t('Roteiro fictício. Nenhuma ligação é feita.','Fictional script. No calls are placed.'):audioHelp
+ const story=stories[i]
+ byId('asked').textContent=story[1]
+ byId('scripted').textContent=story[2]
+ byId('handoff').textContent=''
+ const replies=byId('replies')
+ replies.replaceChildren(...[3,5].map(k=>{
+ const button=document.createElement('button')
+ button.textContent=story[k]
+ button.setAttribute('aria-pressed','false')
+ button.onclick=()=>{
+ stopVoice()
+ for(const el of replies.children)el.setAttribute('aria-pressed',String(el===button))
+ byId('handoff').textContent=story[k+1]
+ }
+ return button
+ }))
 })
 if(byId('listen')){
- const fail=captions
  byId('listen').onclick=()=>{
-  if(playing)return stopVoice()
-  if(source){
-   const a=new Audio(source)
-   clip=a
-   playing=true
-   byId('listen').classList.add('active')
-   byId('listen').setAttribute('aria-label',t('Parar','Stop'))
-   a.onended=()=>{if(a===clip)stopVoice()}
-   a.play().catch(()=>{if(a===clip)fail()})
-   return
+  if(clip)return stopVoice()
+  const a=new Audio(recordings[selected])
+  clip=a
+  const fail=()=>{
+   if(a!==clip)return
+   stopVoice()
+   byId('audioNote').textContent=t('Falha ao carregar. Toque para tentar de novo.','Could not load audio. Tap to retry.')
   }
-  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return fail()
-  const u=new SpeechSynthesisUtterance(byId('scripted').textContent)
-  u.lang=t('pt-BR','en-US')
-  const available=speechSynthesis.getVoices()
-  const same=available.filter(v=>v.lang.toLowerCase().startsWith(u.lang.slice(0,2)))
-  if(available.length&&!same.length)return fail()
-  const best=same.find(v=>v.lang===u.lang&&/natural|premium|enhanced/i.test(v.name))||same.find(v=>v.lang===u.lang)||same[0]
-  if(best)u.voice=best
-  u.rate=.98
-  u.onend=()=>{if(utterance===u)stopVoice()}
-  u.onerror=()=>{if(utterance===u)fail()}
-  playing=true
-  utterance=u
+  a.onerror=fail
+  a.onended=()=>{if(a===clip)stopVoice()}
+  a.ontimeupdate=()=>{if(a===clip)clockVoice(Math.floor(a.currentTime))}
   byId('listen').classList.add('active')
   byId('listen').setAttribute('aria-label',t('Parar','Stop'))
-  try{speechSynthesis.speak(u)}catch{fail()}
-  setTimeout(()=>{if(utterance===u)stopVoice()},20000)
+  byId('audioNote').textContent=note
+  clockVoice(0)
+  a.play().catch(fail)
  }
  window.addEventListener('pagehide',stopVoice)
 }

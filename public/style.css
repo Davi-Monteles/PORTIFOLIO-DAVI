@@ -237,3 +237,15 @@ html{background:#fff}
 @media(max-width:800px){.contactGrid{display:block}#brief{margin-top:32px}.contactGrid h2{font-size:clamp(45px,11vw,69px)}}
 @media(max-width:480px){.pf .row,.receipt .row{gap:6px;flex-wrap:wrap}.pf .choices button,.receipt .choices button{font-size:14px;padding:9px 11px}.receipt .row{font-size:14px}.receipt .row>b{font-size:21px}.receipt h4{font-size:1.18rem}.contactLine{gap:12px}.contactLine a{font-size:15px}#work .case .stage.fitness,#work .case .stage.proof{padding:5%}.pf,.receipt{padding:17px}.pf .choices,.receipt .choices{margin:14px 0 21px}#brief .actions>*{font-size:.93rem}}
 @media(max-width:360px){#record .row{display:grid;grid-template-columns:1fr auto;align-items:start;column-gap:9px}#record .row span{line-height:1.25}.pf .row:first-child,.receipt>.row:first-child{display:grid;gap:3px}}
+
+#work .case .stage.sound{padding:6%;background:radial-gradient(ellipse at 95% -20%,#71301e,transparent 64%),#191817}
+.soundbox #asked{margin:21px 0 6px auto;width:fit-content;max-width:91%;background:#423835;color:#fff;padding:10px 15px;border-radius:17px 17px 3px 17px;line-height:1.4}
+.soundbox #scripted{min-height:0;margin:2px 0 17px;font-size:1rem;line-height:1.48}
+.soundbox .choices button{min-height:42px;padding:8px 13px;line-height:1.2}
+.soundbox #replies button{color:#ffb697;border-color:#a86b50}
+.soundbox #replies button[aria-pressed=true]{color:#231810;background:#ffb697}
+#handoff:not(:empty){margin-top:16px;padding-left:13px;border-left:2px solid coral;line-height:1.45}
+#voice .wave{height:66px}
+#voice #audioNote{font-size:.875rem;line-height:1.4}
+@media(max-width:480px){#voice .choices button{padding-inline:9px}#voice .row span{display:none}#voice .row{margin-bottom:13px}#voice .player{gap:12px}#listen{width:46px;height:46px}}
+#elapsed{font-size:14px;line-height:1;font-variant-numeric:tabular-nums;color:white}#voice .wave{min-width:0}#voice .player{gap:12px}#voice .soundbox #scripted{font-size:1rem;line-height:1.48}
